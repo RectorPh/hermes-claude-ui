@@ -1,0 +1,82 @@
+name: claude-light
+description: Claude light - warm paper bg + ink text (from bulky brief v4), clay accent
+
+colors:
+  background: "#faf9f5"
+  ui_accent: "#c96442"
+  banner_accent: "#c96442"
+  ui_primary: "#c96442"
+  banner_title: "#1f1e1c"
+  banner_text: "#1f1e1c"
+  ui_text: "#1f1e1c"
+  ui_label: "#2e2c29"
+  banner_dim: "#6a675f"
+  ui_thinking: "#6a675f"
+  ui_tool: "#c96442"
+  banner_border: "#e6e3da"
+  ui_border: "#e6e3da"
+  ui_ok: "#2e7d32"
+  ui_warn: "#b46b12"
+  ui_error: "#c62828"
+  prompt: "#1f1e1c"
+  input_rule: "#d8d4c8"
+  response_border: "#d8d4c8"
+  status_bar_bg: "#f2f0e8"
+  status_bar_text: "#6a675f"
+  status_bar_strong: "#1f1e1c"
+  status_bar_dim: "#9a968d"
+  status_bar_good: "#2e7d32"
+  status_bar_warn: "#b46b12"
+  status_bar_bad: "#c2410c"
+  status_bar_critical: "#b91c1c"
+  session_label: "#1f1e1c"
+  session_border: "#e6e3da"
+  completion_menu_bg: "#f2f0e8"
+  completion_menu_current_bg: "#e6e3da"
+  selection_bg: "#f3d9cc"
+  syntax_string: "#2e7d32"
+  syntax_number: "#b46b12"
+  syntax_keyword: "#c96442"
+  syntax_comment: "#9a968d"
+
+branding:
+  agent_name: Hermes Agent
+  prompt_symbol: ">"
+tool_prefix: "⎿"
+
+customCSS: |
+  /* Claude Code desktop look: system sans, quiet composer */
+  [data-slot="aui_assistant-message-root"] { line-height: 1.6; color: #2e2c29; }
+
+  /* Composer: same hairline border at rest, hover and focus (no accent ring) */
+  html [data-slot='composer-surface'],
+  html [data-slot='composer-surface']:hover,
+  html [data-slot='composer-surface']:focus-within,
+  html [data-slot='composer-surface']:has([data-slot='composer-rich-input']:focus-visible) {
+    border-color: #d8d4c8 !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  html [data-slot='composer-rich-input'],
+  html [data-slot='composer-rich-input']:focus,
+  html [data-slot='composer-rich-input']:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+  /* Solid composer fill, like Claude */
+  html [data-slot='composer-root'],
+  html [data-slot='composer-root'][data-thread-scrolled-up] {
+    --composer-fill: #ffffff;
+  }
+  /* Remove the left-pane shadow (user-selected element) */
+  #root > div > div.contents > div.flex.h-full.min-h-0.w-screen.flex-col.bg-\(--ui-bg-chrome\).text-\(--ui-text-primary\) > div > div.flex.min-h-0.min-w-0.flex-1.flex-row > div:nth-child(1) > div > div,
+  [data-contrib-shell] > div > [data-tree-split] > div:nth-child(1) > div > div {
+    box-shadow: none !important;
+    filter: none !important;
+  }
+  #root > div > div.contents > div.flex.h-full.min-h-0.w-screen.flex-col.bg-\(--ui-bg-chrome\).text-\(--ui-text-primary\) > div > div.flex.min-h-0.min-w-0.flex-1.flex-row > div:nth-child(1) > div > div::before,
+  #root > div > div.contents > div.flex.h-full.min-h-0.w-screen.flex-col.bg-\(--ui-bg-chrome\).text-\(--ui-text-primary\) > div > div.flex.min-h-0.min-w-0.flex-1.flex-row > div:nth-child(1) > div > div::after,
+  [data-contrib-shell] > div > [data-tree-split] > div:nth-child(1) > div > div::before,
+  [data-contrib-shell] > div > [data-tree-split] > div:nth-child(1) > div > div::after {
+    box-shadow: none !important;
+  }

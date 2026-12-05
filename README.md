@@ -1,0 +1,96 @@
+# hermes-claude-ui
+
+Giao diện kiểu Claude cho [Hermes Agent](https://github.com/NousResearch/hermes-agent): skin, theme desktop và các plugin sửa UI của Hermes Desktop.
+
+Mọi plugin là file JavaScript chạy trong app desktop. Plugin không cần API key và không có bước build. Chỉ `excalidraw` gọi mạng: plugin này tải editor Excalidraw và React từ `esm.sh`.
+
+## Cài nhanh: nhờ agent
+
+Gửi câu này cho Hermes (hoặc agent bất kỳ có terminal):
+
+> Cài theme và plugin UI từ https://github.com/RectorPh/hermes-claude-ui theo mục "Cho agent" trong README.
+
+## Cài tay
+
+```bash
+git clone https://github.com/RectorPh/hermes-claude-ui ~/hermes-claude-ui
+cd ~/hermes-claude-ui
+./install.sh
+```
+
+Sau khi cài:
+
+1. Chờ vài giây. App desktop tự load plugin. Nếu plugin không hiện, bấm ⌘K → **Reload desktop plugins**.
+2. Vào Settings → Appearance và chọn theme **Claude**. Nút Light/Dark dùng được với theme này.
+3. Vào Settings → Plugins để tắt plugin bạn không muốn dùng.
+
+## Có gì trong repo
+
+| Thành phần | Loại | Tác dụng |
+|---|---|---|
+| `claude-dark`, `claude-light` | Skin | Màu Claude cho CLI, TUI và desktop. Script đặt `claude-dark` làm mặc định. |
+| `claude-theme` | Plugin | Thêm theme desktop **Claude** có cặp Light (nền giấy ấm) và Dark (xám Claude Code), accent màu clay. |
+| `btw-sidebar` | Plugin | Hiện câu hỏi `/btw` trong sidebar ẩn/hiện được. Lưu lịch sử theo từng chat và ra file Markdown. |
+| `scroll-hold` | Plugin | Ngăn chat tự cuộn xuống cuối khi bạn đọc tin cũ lúc agent đang trả lời. |
+| `composer-click-focus` | Plugin | Ô nhập chỉ nhận focus khi bạn click hoặc gõ phím, không nhận focus khi chuột chỉ lướt qua chat. |
+| `resume-shortcut` | Plugin | Một phím tắt mở bộ chuyển session. Enter mở session trong tab mới. |
+| `hide-composer-placeholder` | Plugin | Ẩn các dòng gợi ý ngẫu nhiên trong ô nhập trống. |
+| `excalidraw` + skill `excalidraw-canvas` | Plugin + skill | Vẽ sơ đồ Excalidraw sửa được ngay trong chat qua `::excalidraw{file="x.excalidraw"}`, và có trang **Excalidraw** ở sidebar. |
+| `titlebar-drag-gaps` | Plugin (tùy chọn) | Sửa lỗi không kéo được cửa sổ từ thanh tiêu đề trên macOS 27.2.x. Chỉ cài khi máy có lỗi này. |
+
+## Tùy chọn của `install.sh`
+
+| Lệnh | Tác dụng |
+|---|---|
+| `./install.sh` | Cài bộ mặc định và đặt skin `claude-dark`. |
+| `./install.sh --skin claude-light` | Đặt skin sáng. |
+| `./install.sh --skin none` | Giữ nguyên skin đang dùng. |
+| `./install.sh --skip excalidraw` | Bỏ một plugin. Lặp lại cờ này để bỏ nhiều plugin. |
+| `./install.sh --with-dragfix` | Cài thêm `titlebar-drag-gaps`. |
+| `./install.sh --list` | In danh sách thành phần. |
+| `./install.sh --dry-run` | Chỉ in các lệnh, không ghi file. |
+| `./install.sh --uninstall` | Gỡ mọi thứ repo này cài. Nếu skin đang là `claude-*`, script trả skin về `default`. |
+
+Script ghi vào `$HERMES_HOME` (mặc định `~/.hermes`). Nếu một file cùng tên đã tồn tại, script chép bản cũ vào `~/.hermes/backups/hermes-claude-ui-<thời gian>/` trước khi ghi đè.
+
+## Cập nhật
+
+```bash
+cd ~/hermes-claude-ui && git pull && ./install.sh --skin none
+```
+
+App desktop tự nạp lại plugin khi file thay đổi.
+
+## Cho agent
+
+Làm đúng các bước sau. Không sửa `config.yaml` bằng tay.
+
+1. Kiểm tra Hermes đã cài: `ls "${HERMES_HOME:-$HOME/.hermes}"`. Nếu thư mục không tồn tại, dừng lại và báo cho người dùng.
+2. Clone repo. Nếu repo đã có, pull bản mới:
+   ```bash
+   if [ -d ~/hermes-claude-ui/.git ]; then git -C ~/hermes-claude-ui pull --ff-only; else git clone https://github.com/RectorPh/hermes-claude-ui ~/hermes-claude-ui; fi
+   ```
+3. Hỏi người dùng hai câu trong một lần hỏi:
+   - Skin sáng hay tối? (`claude-dark` là mặc định, `claude-light`, hoặc `none` để giữ skin hiện tại)
+   - Có bị lỗi không kéo được cửa sổ Hermes từ thanh tiêu đề không? Nếu có, thêm `--with-dragfix`.
+   Nếu không hỏi được người dùng, dùng `claude-dark` và không thêm `--with-dragfix`.
+4. Chạy script: `cd ~/hermes-claude-ui && ./install.sh --skin <lựa chọn> [--with-dragfix]`.
+5. Kiểm tra kết quả: `ls ~/.hermes/desktop-plugins` phải có `claude-theme`, `btw-sidebar`, `scroll-hold`, `composer-click-focus`, `resume-shortcut`, `hide-composer-placeholder`, `excalidraw`.
+6. Báo cho người dùng ba bước "Sau khi cài" ở mục **Cài tay**. Agent không tự chọn theme desktop được: người dùng chọn **Claude** trong Settings → Appearance.
+
+## Gỡ cài đặt
+
+```bash
+cd ~/hermes-claude-ui && ./install.sh --uninstall
+```
+
+## Ghi chú
+
+- Plugin dùng SDK `@hermes/plugin-sdk` của Hermes Desktop. Nếu một bản Hermes mới đổi SDK và plugin lỗi, app hiện toast tên plugin. Tắt plugin đó trong Settings → Plugins.
+- `excalidraw/plugin.js` là file build từ `excalidraw/src/`. Sửa trong `src/`, rồi chạy `python3 src/build.py` trong thư mục `excalidraw`.
+- Nếu máy không vào được `esm.sh`, canvas Excalidraw không mở. Các plugin khác vẫn chạy.
+- Lần đầu mở trang Excalidraw, app hỏi quyền vào một thư mục để lưu bản vẽ (gợi ý `~/Documents/Excalidraw`).
+
+## License
+
+MIT
