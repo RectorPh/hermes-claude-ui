@@ -10,7 +10,27 @@ Gửi câu này cho Hermes (hoặc agent bất kỳ có terminal):
 
 > Cài theme và plugin UI từ https://github.com/RectorPh/hermes-claude-ui theo mục "Cho agent" trong README.
 
-## Cài tay
+Câu này dùng được cho cả macOS và Windows.
+
+## Cài tay trên Windows
+
+Không cần git. Mở **PowerShell** (không cần quyền Admin) và dán một dòng:
+
+```powershell
+irm https://raw.githubusercontent.com/RectorPh/hermes-claude-ui/main/install.ps1 | iex
+```
+
+Lệnh này tải repo về thư mục tạm và cài vào `%LOCALAPPDATA%\hermes` (thư mục Hermes trên Windows). Muốn truyền tùy chọn, ví dụ skin sáng:
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/RectorPh/hermes-claude-ui/main/install.ps1))) -Skin claude-light
+```
+
+Nếu đã clone repo: `powershell -ExecutionPolicy Bypass -File install.ps1`. Các tùy chọn giống `install.sh`: `-Skin claude-dark|claude-light|none`, `-Skip excalidraw,btw-sidebar`, `-List`, `-DryRun`, `-Uninstall`. Bản Windows không có `titlebar-drag-gaps` (lỗi đó chỉ có trên macOS).
+
+Sau khi cài, làm ba bước ở mục dưới, chỉ thay ⌘K bằng **Ctrl+K**.
+
+## Cài tay trên macOS / Linux
 
 ```bash
 git clone https://github.com/RectorPh/hermes-claude-ui ~/hermes-claude-ui
@@ -59,11 +79,23 @@ Script ghi vào `$HERMES_HOME` (mặc định `~/.hermes`). Nếu một file cù
 cd ~/hermes-claude-ui && git pull && ./install.sh --skin none
 ```
 
+Windows: chạy lại dòng `irm ... | iex` ở trên với `-Skin none`, hoặc `git pull` rồi `powershell -ExecutionPolicy Bypass -File install.ps1 -Skin none`.
+
 App desktop tự nạp lại plugin khi file thay đổi.
 
 ## Cho agent
 
 Làm đúng các bước sau. Không sửa `config.yaml` bằng tay.
+
+**Nếu máy là Windows** (PowerShell, không có bash): bỏ qua các bước macOS bên dưới và làm như sau.
+
+1. Kiểm tra Hermes đã cài: `Test-Path "$env:LOCALAPPDATA\hermes"` (hoặc `$env:HERMES_HOME` nếu biến này có giá trị). Nếu kết quả là `False`, dừng lại và báo cho người dùng.
+2. Hỏi người dùng skin sáng hay tối (`claude-dark` mặc định, `claude-light`, hoặc `none`). Nếu không hỏi được, dùng `claude-dark`.
+3. Chạy: `& ([scriptblock]::Create((irm https://raw.githubusercontent.com/RectorPh/hermes-claude-ui/main/install.ps1))) -Skin <lựa chọn>`
+4. Kiểm tra: `Get-ChildItem "$env:LOCALAPPDATA\hermes\desktop-plugins"` phải có `claude-theme`, `btw-sidebar`, `scroll-hold`, `composer-click-focus`, `resume-shortcut`, `hide-composer-placeholder`, `excalidraw`.
+5. Báo cho người dùng ba bước "Sau khi cài" (dùng Ctrl+K thay ⌘K). Agent không tự chọn theme desktop được: người dùng chọn **Claude** trong Settings → Appearance.
+
+**macOS / Linux:**
 
 1. Kiểm tra Hermes đã cài: `ls "${HERMES_HOME:-$HOME/.hermes}"`. Nếu thư mục không tồn tại, dừng lại và báo cho người dùng.
 2. Clone repo. Nếu repo đã có, pull bản mới:
@@ -83,6 +115,8 @@ Làm đúng các bước sau. Không sửa `config.yaml` bằng tay.
 ```bash
 cd ~/hermes-claude-ui && ./install.sh --uninstall
 ```
+
+Windows: `powershell -ExecutionPolicy Bypass -File install.ps1 -Uninstall` (trong thư mục repo), hoặc dòng `irm` ở trên với `-Uninstall`.
 
 ## Ghi chú
 

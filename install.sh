@@ -14,6 +14,13 @@ set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 HH="${HERMES_HOME:-$HOME/.hermes}"
+# Git Bash / MSYS on Windows: Hermes lives in %LOCALAPPDATA%\hermes, not ~/.hermes
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*)
+    if [ -z "${HERMES_HOME:-}" ] && [ -n "${LOCALAPPDATA:-}" ] && command -v cygpath >/dev/null 2>&1; then
+      HH="$(cygpath -u "$LOCALAPPDATA")/hermes"
+    fi ;;
+esac
 
 DEFAULT_PLUGINS=(claude-theme btw-sidebar scroll-hold composer-click-focus resume-shortcut hide-composer-placeholder excalidraw)
 OPTIONAL_PLUGINS=(titlebar-drag-gaps)

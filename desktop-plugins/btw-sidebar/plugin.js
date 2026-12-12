@@ -26,7 +26,7 @@ import {
 
 const PLUGIN_ID = 'btw-sidebar'
 const PANE_ID = `${PLUGIN_ID}:pane`
-// Where Electron puts this plugin's private data folder on macOS (display + reveal only).
+// Where Electron puts this plugin's private data folder (display + reveal only).
 // The renderer has no os.homedir(), so resolveDataDir() derives it from the gateway's
 // HERMES_HOME (config.get profile) at load. Until then the path is the '~' form.
 const DATA_SUFFIX = 'Library/Application Support/Hermes/plugin-files/data/btw-sidebar'
@@ -36,10 +36,16 @@ async function resolveDataDir() {
   try {
     const res = await host.request('config.get', { key: 'profile' })
     const home = String(res?.home || '')
-    // ~/.hermes or ~/.hermes/profiles/<name> -> the user's home directory
-    const m = home.match(/^(.*?)\/\.hermes(\/|$)/)
-    if (!m) return
-    DATA_DIR = `${m[1]}/${DATA_SUFFIX}`
+    // Windows: HERMES_HOME is %LOCALAPPDATA%\hermes, Electron userData is %APPDATA%\Hermes
+    const w = home.match(/^(.*?)[\\/]AppData[\\/]Local[\\/]hermes([\\/]|$)/i)
+    if (w) {
+      DATA_DIR = `${w[1]}\\AppData\\Roaming\\Hermes\\plugin-files\\data\\btw-sidebar`
+    } else {
+      // macOS: ~/.hermes or ~/.hermes/profiles/<name> -> the user's home directory
+      const m = home.match(/^(.*?)\/\.hermes(\/|$)/)
+      if (!m) return
+      DATA_DIR = `${m[1]}/${DATA_SUFFIX}`
+    }
     const cur = $folder.get()
     if (cur.id === 'data') $folder.set({ id: 'data', path: DATA_DIR })
   } catch {
