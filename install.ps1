@@ -17,6 +17,7 @@ param(
   [switch]$Uninstall
 )
 $ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'  # the progress bar makes Invoke-WebRequest very slow on Windows PowerShell 5.1
 function J { [IO.Path]::Combine([string[]]$args) }
 
 $DefaultPlugins = @('claude-theme', 'btw-sidebar', 'scroll-hold', 'composer-click-focus', 'resume-shortcut', 'hide-composer-placeholder', 'excalidraw')
