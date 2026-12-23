@@ -80,3 +80,35 @@ customCSS: |
   [data-contrib-shell] > div > [data-tree-split] > div:nth-child(1) > div > div::after {
     box-shadow: none !important;
   }
+  /* Remove the orange shadow box on the first pane (path after the layout-tree wrapper landed) */
+  #root > div > div > div.flex.h-full.min-h-0.w-screen.flex-col.bg-\(--ui-bg-chrome\).text-\(--ui-text-primary\) > div > div > div.relative.flex.min-h-0.min-w-0.flex-1 > div.flex.min-h-0.min-w-0.flex-1.flex-row > div:nth-child(1) > div > div,
+  [data-slot='layout-tree'] > [data-tree-split] > div:nth-child(1) > [data-tree-group] > div,
+  [data-slot='layout-tree'] > [data-tree-split] > div:nth-child(1) > [data-tree-group] > div:focus,
+  [data-slot='layout-tree'] > [data-tree-split] > div:nth-child(1) > [data-tree-group] > div:focus-visible,
+  [data-slot='layout-tree'] > [data-tree-split] > div:nth-child(1) > [data-tree-group] > div:focus-within {
+    box-shadow: none !important;
+    outline: none !important;
+    filter: none !important;
+  }
+  [data-slot='layout-tree'] > [data-tree-split] > div:nth-child(1) > [data-tree-group] > div::before,
+  [data-slot='layout-tree'] > [data-tree-split] > div:nth-child(1) > [data-tree-group] > div::after {
+    box-shadow: none !important;
+  }
+  /* No seams at all: hide every sash line (pane divider, incl. the hover band)
+     and the collapsed SESSIONS/BOTS rail edge. The sash stays draggable. */
+  [data-slot='layout-tree'] [role='separator'][data-sash-overlap] > span {
+    background: transparent !important;
+    opacity: 0 !important;
+    display: none !important;
+  }
+  [data-tree-group] div:has(> [role='tablist'][aria-orientation='vertical']) {
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+  /* The line between SESSIONS and BOTS: vertical tabs draw a border-top on every
+     tab after the first, plus a content-facing border-l/r */
+  [role='tab'][data-vertical],
+  [data-vertical].group\/tab {
+    border-width: 0 !important;
+    border-color: transparent !important;
+  }

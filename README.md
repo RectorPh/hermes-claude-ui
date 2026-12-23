@@ -12,6 +12,12 @@ Gửi câu này cho Hermes (hoặc agent bất kỳ có terminal):
 
 Câu này dùng được cho cả macOS và Windows.
 
+### Windows: cài trọn bộ
+
+Muốn có đủ giao diện, Claude chạy trong Hermes bằng gói Claude Pro/Max/Team, và Claude Switcher để đổi tài khoản, gửi câu này:
+
+> Đọc https://github.com/RectorPh/hermes-claude-ui/blob/main/SETUP-WINDOWS.md rồi làm theo từng bước. Trả lời mình bằng tiếng Việt.
+
 ## Cài tay trên Windows
 
 Không cần git. Mở **PowerShell** (không cần quyền Admin) và dán một dòng:
@@ -53,10 +59,11 @@ Sau khi cài:
 | `btw-sidebar` | Plugin | Hiện câu hỏi `/btw` trong sidebar ẩn/hiện được. Lưu lịch sử theo từng chat và ra file Markdown. |
 | `scroll-hold` | Plugin | Ngăn chat tự cuộn xuống cuối khi bạn đọc tin cũ lúc agent đang trả lời. |
 | `composer-click-focus` | Plugin | Ô nhập chỉ nhận focus khi bạn click hoặc gõ phím, không nhận focus khi chuột chỉ lướt qua chat. |
-| `resume-shortcut` | Plugin | Một phím tắt mở bộ chuyển session. Enter mở session trong tab mới. |
+| `resume-shortcut` | Plugin | ⌘E (Windows: Ctrl+E) mở bộ chuyển session. Enter mở session trong tab mới. |
 | `hide-composer-placeholder` | Plugin | Ẩn các dòng gợi ý ngẫu nhiên trong ô nhập trống. |
 | `excalidraw` + skill `excalidraw-canvas` | Plugin + skill | Vẽ sơ đồ Excalidraw sửa được ngay trong chat qua `::excalidraw{file="x.excalidraw"}`, và có trang **Excalidraw** ở sidebar. |
 | `titlebar-drag-gaps` | Plugin (tùy chọn) | Sửa lỗi không kéo được cửa sổ từ thanh tiêu đề trên macOS 27.2.x. Chỉ cài khi máy có lỗi này. |
+| `claude-switcher-windows` | App Windows | Icon ở khay hệ thống: xem hạn mức và đổi giữa nhiều tài khoản Claude. Đổi luôn tài khoản Hermes đang dùng. Cài theo `SETUP-WINDOWS.md`, hoặc double-click `ClaudeSwitcher-Setup.cmd`. `install.ps1` không cài app này. |
 
 ## Tùy chọn của `install.sh`
 

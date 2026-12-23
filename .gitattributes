@@ -1,0 +1,2 @@
+# Windows PowerShell 5.1 needs the BOM and CRLF exactly as built.
+claude-switcher-windows/* -text

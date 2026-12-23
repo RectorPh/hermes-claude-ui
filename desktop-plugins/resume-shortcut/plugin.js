@@ -219,7 +219,7 @@ function SwitcherHost() {
 export default {
   id: 'resume-shortcut',
   name: 'Resume shortcut',
-  description: 'One shortcut opens a session switcher. Enter opens the session in a new tab.',
+  description: 'Ctrl+E (Cmd+E on Mac) opens a session switcher. Enter opens the session in a new tab.',
   register(ctx) {
     ctx.registerMany([
       { id: 'host', area: 'statusBar.right', render: SwitcherHost },
@@ -227,12 +227,10 @@ export default {
         id: 'keybind',
         area: KEYBINDS_AREA,
         data: {
-          // New id: the saved override for the old id 'resume-shortcut.open' is
-          // an empty list (unbound), and it would keep hiding the Cmd+K default.
-          id: 'resume-shortcut.switch',
+          id: 'resume-shortcut.switch-e',
           label: 'Resume session…',
           category: 'session',
-          defaults: ['mod+k'],
+          defaults: ['mod+e'],
           run: () => openSwitcher(ctx)
         }
       },

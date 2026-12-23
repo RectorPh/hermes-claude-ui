@@ -40,6 +40,15 @@ if (-not (Test-Path -LiteralPath $HH -PathType Container)) {
   return
 }
 
+# A terminal opened before Hermes was installed has no hermes on PATH yet: look in the install folders too.
+if (-not (Get-Command hermes -ErrorAction SilentlyContinue)) {
+  $dirs = @((J $HH 'bin'))
+  if ($env:LOCALAPPDATA) { $dirs += (J $env:LOCALAPPDATA 'Microsoft' 'WindowsApps') }
+  foreach ($d in $dirs) {
+    if (Test-Path -LiteralPath (Join-Path $d 'hermes.exe')) { $env:Path = "$d;$env:Path"; break }
+  }
+}
+
 function Invoke-Step([string]$Text, [scriptblock]$Action) {
   if ($DryRun) { Write-Output "+ $Text" } else { & $Action }
 }
@@ -139,6 +148,7 @@ Write-Output @'
 
 Done. Next steps in the Hermes desktop app:
   1. Wait a few seconds. If a plugin does not show, press Ctrl+K -> "Reload desktop plugins".
-  2. Settings -> Appearance -> pick the "Claude" theme (light/dark toggle works).
+  2. The app follows display.skin. If the colors did not change: Settings -> Appearance -> claude-dark.
+     The "Claude" theme there has a light/dark pair.
   3. Settings -> Plugins lists every plugin; turn off any you do not want.
 '@
