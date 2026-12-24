@@ -1,10 +1,11 @@
 # Cài Hermes giống máy bạn mình (Windows)
 
-Bạn là agent đang chạy trên máy Windows của mình (Hermes hoặc Claude Code). Hãy cài 3 thứ sau từ repo https://github.com/RectorPh/hermes-claude-ui:
+Bạn là agent đang chạy trên máy Windows của mình (Hermes hoặc Claude Code). Hãy cài 4 thứ sau. Ba thứ đầu nằm trong repo https://github.com/RectorPh/hermes-claude-ui, thứ tư có repo riêng:
 
 1. **Claude trong Hermes**: Hermes chạy model Claude bằng gói Claude Pro/Max/Team của mình, qua plugin chính thức `claude-subscription-directsdk`.
 2. **Giao diện Claude**: skin `claude-dark` (xám trung tính, accent cam đất) và 6 plugin UI nhỏ cho Hermes Desktop.
 3. **Claude Switcher**: icon ở khay hệ thống để xem hạn mức và đổi qua lại giữa nhiều tài khoản Claude. Hermes đổi theo ngay, không cần khởi động lại.
+4. **Icon Switcher**: đổi icon của Hermes trên taskbar, chọn từ 70 icon hoặc ảnh của mình.
 
 Trả lời mình bằng tiếng Việt. Xong bước nào thì kiểm tra bằng output thật rồi mới sang bước sau. Các lệnh dưới đây là PowerShell; nếu terminal của bạn là Git Bash thì gọi qua `powershell.exe -NoProfile -ExecutionPolicy Bypass -Command '...'` (nháy đơn, để `$env:` không bị bash thay mất).
 
@@ -95,6 +96,21 @@ Chỉ mình cách dùng:
 - Thêm tài khoản: bấm icon → **+ Thêm tài khoản** → đặt tên ngắn, ví dụ `work` → đăng nhập ở cửa sổ vừa mở.
 - Đổi tài khoản: bấm **Dùng**. Hermes đổi ngay từ tin nhắn tiếp theo; terminal và VS Code thì phải mở mới.
 - **Tự đổi tài khoản khi đạt 95%** đang tắt; bật lên nếu mình có từ hai tài khoản.
+
+## Bước 5: icon của Hermes
+
+Làm bước này khi Hermes đã cài và đã mở ít nhất một lần.
+
+```powershell
+$ProgressPreference = 'SilentlyContinue'
+Invoke-WebRequest -UseBasicParsing https://github.com/RectorPh/hermes-icon-switcher/archive/refs/heads/main.zip -OutFile "$env:TEMP\hermes-icon-switcher.zip"
+Expand-Archive "$env:TEMP\hermes-icon-switcher.zip" $env:USERPROFILE -Force
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\hermes-icon-switcher-main\install.ps1"
+```
+
+Kiểm tra: output có `watcher running, icon: custom apollo-sun-mono`. Hermes đang mở thì icon trên taskbar đổi sau một hai giây; nhờ mình nhìn xác nhận.
+
+Chỉ mình cách dùng: Ctrl+K → gõ `icon` → **Đổi icon Hermes…**, rồi bấm một icon hoặc **Chọn ảnh từ máy…**. Nếu mình đã ghim Hermes vào taskbar thì nhắc mình bỏ ghim, vì ô đã ghim giữ icon gốc.
 
 ## Xong thì báo mình
 

@@ -14,7 +14,7 @@ Câu này dùng được cho cả macOS và Windows.
 
 ### Windows: cài trọn bộ
 
-Muốn có đủ giao diện, Claude chạy trong Hermes bằng gói Claude Pro/Max/Team, và Claude Switcher để đổi tài khoản, gửi câu này:
+Muốn có đủ giao diện, Claude chạy trong Hermes bằng gói Claude Pro/Max/Team, Claude Switcher để đổi tài khoản, và [Icon Switcher](https://github.com/RectorPh/hermes-icon-switcher) để đổi icon Hermes, gửi câu này:
 
 > Đọc https://github.com/RectorPh/hermes-claude-ui/blob/main/SETUP-WINDOWS.md rồi làm theo từng bước. Trả lời mình bằng tiếng Việt.
 
